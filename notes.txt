@@ -1,0 +1,14 @@
+Vitest → test runner (similar to Jest but built for Vite and faster)
+React Testing Library → helps test React components from the user's perspective
+jsdom → simulates a browser environment
+
+Instead of testing implementation details, you test what the user sees and does.
+
+npm install -D vitest @testing-library/react @testing-library/jest-dom jsdom @testing-library/user-event
+
+0. vitest → runs tests
+1. @testing-library/react → renders React components for testing
+2. @testing-library/jest-dom → adds helpful DOM matchers like toBeInTheDocument
+3. jsdom → simulates browser DOM
+4. @testing-library/user-event -> add user events like click etc
+
