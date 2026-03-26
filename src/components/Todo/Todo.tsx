@@ -6,21 +6,16 @@ interface Todo {
   isCompleted: boolean;
 }
 
-const initialTodo: Todo = {
-  id: -1,
-  text: "",
-  isCompleted: false,
-};
-
 export default function Todo() {
   const [todoList, setTodoList] = useState<Todo[]>([]);
-  const [todo, setTodo] = useState<Todo>(initialTodo);
+  const [todo, setTodo] = useState<Todo | null>(null);
   const [isEditingTodo, setIsEditingTodo] = useState(false);
 
   const handleOnChangeTodo = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!todo) return;
     const { value } = e.target;
     const newTodo = {
-      id: isEditingTodo ? todo.id : Date.now(),
+      id: isEditingTodo ? todo?.id : Date.now(),
       text: value,
       isCompleted: false,
     };
@@ -29,7 +24,7 @@ export default function Todo() {
 
   const handleSubmitNewTodo = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!todo.text) return;
+    if (!todo?.text) return;
     if (isEditingTodo) {
       const updatedTodo = todoList.map((item) => {
         return item.id === todo.id ? { ...item, text: todo.text } : item;
@@ -39,7 +34,7 @@ export default function Todo() {
     } else {
       setTodoList((prev) => [...prev, todo]);
     }
-    setTodo(initialTodo);
+    setTodo(null);
   };
 
   const handleOnCompleteTodo = (todoId: number) => () => {
@@ -64,15 +59,17 @@ export default function Todo() {
   return (
     <div className="p-4 max-w-md mx-auto">
       <form
+        name="todo"
         onSubmit={handleSubmitNewTodo}
         className="border rounded p-3 mb-4 flex gap-2">
         <input
           type="text"
-          value={todo.text}
+          value={todo?.text}
           onChange={handleOnChangeTodo}
           className="flex-1 border rounded px-2 py-1"
           placeholder="Enter todo..."
         />
+
         <button
           type="submit"
           className="border rounded px-3 py-1 hover:bg-green-500">
